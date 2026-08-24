@@ -1,0 +1,63 @@
+name: Bug report
+description: 报告可复现的 PSP 实机或构建问题
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿上传 BIOS、ROM、商业游戏内容或含隐私的存档。
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: v20260807-cn.1 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: PSP model and CFW
+      placeholder: PSP Go / 6.61 ARK-4
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Video renderer
+      options: [New, Old, Both, Not applicable]
+    validations:
+      required: true
+  - type: dropdown
+    id: color
+    attributes:
+      label: GBA color correction
+      options: [OFF, ON, Both, Not applicable]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: 请从全新目录开始给出最小复现步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: legal
+    attributes:
+      label: Content check
+      options:
+        - label: 我没有附加 BIOS、ROM 或其他受版权保护的游戏内容。
+          required: true

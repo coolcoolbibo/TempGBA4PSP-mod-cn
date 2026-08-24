@@ -1,0 +1,44 @@
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# PSP build products
+source/*.o
+source/*.elf
+source/*.prx
+source/EBOOT.PBP
+source/PARAM.SFO
+source/DATA.PSP
+source/prx/**/*.o
+source/prx/**/*.elf
+source/prx/**/*.prx
+source/prx/**/exports.c
+
+# Local PSP content — never commit BIOS, ROMs, saves or generated configs
+gba_bios.bin
+*.gba
+*.agb
+*.sav
+*.svs
+tempgba.cfg
+recent_roms.txt
+source/roms/
+source/save/
+source/state/
+source/snapshot/
+source/cfg/
+
+# Local release/build directories
+build/
+dist/
+release/
+*.log

@@ -1,0 +1,38 @@
+name: PSP build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify translations and color LUT
+        run: |
+          python3 source/tools/verify_i18n.py
+          python3 source/tools/verify_color_correction.py
+
+      - name: Build PSP artifacts
+        run: make -C source -j2
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: TempGBA4PSP-mod-cn-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            source/EBOOT.PBP
+            source/TempGBA.prx
+            source/exception.prx
+            source/cp_fix_gbk.prx

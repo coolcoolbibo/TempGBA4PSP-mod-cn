@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Upstream TempGBA4PSP-mod
+    url: https://github.com/andymcca/TempGBA4PSP-mod
+    about: 仅与原版有关、且可在未修改的上游版本复现的问题
