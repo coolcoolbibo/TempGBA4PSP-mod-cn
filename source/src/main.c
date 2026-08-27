@@ -1075,12 +1075,15 @@ static int power_callback(int unknown, int powerInfo, void *arg)
 {
   if ((powerInfo & PSP_POWER_CB_SUSPENDING) != 0)
   {
+    /*
+     * Do not perform filesystem I/O from the PSP power callback thread.
+     * The main emulation thread observes sleep_flag and performs the
+     * sleep autosave in psp_sleep_loop() before closing the ROM handle.
+     *
+     * This mirrors the upstream sleep/resume fix used to avoid freezes
+     * when suspending directly from gameplay.
+     */
     sleep_flag = 1;
-    if (!sleep_auto_saved && gamepak_filename[0] != '\0')
-    {
-      auto_savestate_sleep();
-      sleep_auto_saved = 1;
-    }
   }
   else
 
